@@ -879,14 +879,18 @@ strong {
    In a Columns block, the text column beside it keeps its button at the bottom. */
 .is-style-logos {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.is-style-section:has(.is-style-logos) {
+  padding-block: clamp(40px, 5vw, 64px);
 }
 
 .is-style-logos figure {
   display: grid;
   place-items: center;
-  aspect-ratio: 4 / 3;
+  height: clamp(68px, 6vw, 84px);
   margin: 0;
   border: 1px solid var(--medium-grey);
   border-radius: var(--default-border-radius);
@@ -901,20 +905,13 @@ strong {
 
 @media (min-width:782px) {
   .is-style-logos {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 12px;
   }
 
   .wp-block-column:has(+ .wp-block-column > .is-style-logos) {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-  }
-}
-
-@media (min-width:782px) and (max-width:999px) {
-  .is-style-logos img {
-    zoom: 0.75;
   }
 }
 
