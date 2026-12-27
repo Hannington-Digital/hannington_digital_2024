@@ -805,6 +805,24 @@ strong {
   }
 }
 
+/* A Video or Image in the Hero sits straight on the background */
+.is-style-hero :is(.wp-block-video, .wp-block-image) {
+  margin: 0;
+}
+
+.is-style-hero :is(.wp-block-video video, .wp-block-image img) {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.45);
+}
+
+@media (max-width:781px) {
+  .is-style-hero .wp-block-column + .wp-block-column {
+    margin-top: 36px;
+  }
+}
+
 /* Sections: page width, gutters and vertical rhythm in one block style */
 .is-style-section {
   max-width: calc(var(--content) + 2 * var(--gutter));
@@ -817,7 +835,7 @@ strong {
 }
 
 /* Page intro (the section holding the h1): tighter, so the content starts sooner */
-.is-style-section:has(> h1) {
+.is-style-section:has(h1) {
   padding-block: clamp(48px, 5vw, 72px);
 }
 
@@ -848,11 +866,17 @@ strong {
 }
 
 /* Group: Logos. One-colour client logos; set each logo's width on the Image block.
-   A still row on wide screens, a moving strip below 1000px (functions.js adds the tracks). */
+   A still row on wide screens, a moving strip on phones (functions.js adds the tracks). */
 .is-style-logos {
   max-width: calc(var(--content) + 2 * var(--gutter));
   margin-inline: auto;
-  padding: clamp(40px, 5vw, 64px) var(--gutter) 0;
+  padding: clamp(32px, 4vw, 48px) var(--gutter);
+}
+
+/* Inside a Section, under a heading */
+.is-style-section > .is-style-logos {
+  max-width: none;
+  padding: clamp(28px, 3vw, 40px) 0 0;
 }
 
 .is-style-logos,
@@ -860,12 +884,13 @@ strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
 }
 
 .is-style-logos figure {
   flex: none;
   margin: 0;
+  zoom: 0.64;
 }
 
 .is-style-logos img {
@@ -875,6 +900,12 @@ strong {
 }
 
 @media (min-width:1000px) {
+  .is-style-logos figure {
+    zoom: 0.85;
+  }
+}
+
+@media (min-width:782px) {
   .logos-track {
     display: contents;
   }
@@ -884,25 +915,29 @@ strong {
   }
 }
 
-@media (max-width:999px) {
+@media (max-width:781px) {
   .is-style-logos {
     justify-content: flex-start;
     gap: 0;
     padding-inline: 0;
     overflow-x: auto;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 32px), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 32px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter) calc(100% - var(--gutter)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter) calc(100% - var(--gutter)), transparent);
+  }
+
+  .is-style-section > .is-style-logos {
+    margin-inline: calc(-1 * var(--gutter));
   }
 
   .logos-track {
     flex: none;
-    gap: 48px;
-    padding-right: 48px;
+    gap: 36px;
+    padding-right: 36px;
   }
 }
 
-@media (max-width:999px) and (prefers-reduced-motion:no-preference) {
+@media (max-width:781px) and (prefers-reduced-motion:no-preference) {
   .is-style-logos:has(.logos-track) {
     overflow: hidden;
   }
@@ -913,7 +948,7 @@ strong {
 }
 
 /* Reduced motion: a still strip you can swipe */
-@media (max-width:999px) and (prefers-reduced-motion:reduce) {
+@media (max-width:781px) and (prefers-reduced-motion:reduce) {
   .logos-track[aria-hidden] {
     display: none;
   }
@@ -1027,6 +1062,158 @@ strong {
   border-radius: 6px;
   background-color: #131B22;
   color: rgb(255 255 255 / 0.7);
+}
+
+/* App tabs: [app_tabs], markup and wording in inc/app-tabs.php.
+   Without the script every panel is open and the first screen shows. */
+.app-tabs {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.app-tabs__list {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.app-tabs__item {
+  position: relative;
+  padding-left: 20px;
+}
+
+.app-tabs__item::before,
+.app-tabs__item.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--medium-grey);
+}
+
+.app-tabs__item.is-active::after {
+  background-color: var(--dark-grey);
+  transform-origin: top;
+}
+
+.app-tabs h3 {
+  margin: 0;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 450;
+  line-height: 1.25;
+}
+
+.app-tabs button {
+  width: 100%;
+  padding: 4px 0;
+  border-radius: 0;
+  background: none;
+  color: #71717F;
+  font: inherit;
+  text-align: left;
+  transition: color 0.25s;
+}
+
+.app-tabs button:hover,
+.app-tabs .is-active button {
+  color: var(--dark-grey);
+}
+
+.app-tabs__panel p {
+  margin: 0;
+  padding-top: 8px;
+}
+
+.app-tabs__panel ul {
+  margin: 12px 0 0;
+  padding: 0 0 4px 18px;
+}
+
+.app-tabs__panel li {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.app-tabs__media {
+  align-self: start;
+  order: -1;
+}
+
+.app-tabs__screens {
+  margin-top: 0;
+}
+
+.app-tabs .app-tabs__note {
+  margin: 10px 0 0;
+  color: #71717F;
+  font-size: 14px;
+}
+
+.app-tabs__screens > .app-tabs__screen {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 656;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.app-tabs__screens > .app-tabs__screen.is-active {
+  opacity: 1;
+}
+
+/* Every open panel gets the height of the tallest, so the page below never jumps */
+.app-tabs.is-ready .app-tabs__panel {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: height 0.4s ease, visibility 0.4s;
+}
+
+.app-tabs.is-ready .is-active .app-tabs__panel {
+  height: var(--panel-height);
+  visibility: visible;
+}
+
+.app-tabs.is-playing .is-active::after {
+  animation: app-tab-progress 8s linear both;
+}
+
+.app-tabs.is-playing:not(.is-in-view) .is-active::after,
+.app-tabs.is-playing:focus-within .is-active::after {
+  animation-play-state: paused;
+}
+
+@media (hover:hover) {
+  .app-tabs.is-playing:hover .is-active::after {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width:782px) {
+  .app-tabs {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 6vw, 88px);
+  }
+
+  .app-tabs__media {
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .app-tabs :is(.app-tabs__panel, .app-tabs__screen) {
+    transition: none !important;
+  }
+}
+
+@keyframes app-tab-progress {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 /* List: Rows with hairlines. Bold the first word or two to make the left column. */

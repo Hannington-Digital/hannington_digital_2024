@@ -234,3 +234,42 @@ document.querySelectorAll('.is-style-logos').forEach((strip) => {
   copy.setAttribute('aria-hidden', 'true');
   strip.append(track, copy);
 });
+
+// App tabs ([app_tabs], inc/app-tabs.php): moves on when the active tab's progress line fills.
+// Pauses off screen, on hover and on keyboard focus. Choosing a tab stops it.
+document.querySelectorAll('.app-tabs').forEach((tabs) => {
+  const items = [...tabs.querySelectorAll('.app-tabs__item')];
+  const screens = [...tabs.querySelectorAll('.app-tabs__screen')];
+
+  const show = (index) => {
+    items.forEach((item, i) => {
+      item.classList.toggle('is-active', i === index);
+      item.querySelector('button').setAttribute('aria-expanded', i === index);
+      screens[i].classList.toggle('is-active', i === index);
+    });
+  };
+
+  const setHeight = () => {
+    const heights = items.map((item) => item.querySelector('.app-tabs__panel > div').offsetHeight);
+    tabs.style.setProperty('--panel-height', Math.max(...heights) + 'px');
+  };
+
+  items.forEach((item, i) => {
+    item.querySelector('button').addEventListener('click', () => {
+      tabs.classList.remove('is-playing');
+      show(i);
+    });
+    item.addEventListener('animationend', (event) => {
+      if (event.animationName === 'app-tab-progress') show((i + 1) % items.length);
+    });
+  });
+
+  setHeight();
+  new ResizeObserver(setHeight).observe(tabs.querySelector('.app-tabs__list'));
+  tabs.classList.add('is-ready');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) tabs.classList.add('is-playing');
+
+  new IntersectionObserver(([entry]) => {
+    tabs.classList.toggle('is-in-view', entry.isIntersecting);
+  }, { threshold: 0.25 }).observe(tabs);
+});
