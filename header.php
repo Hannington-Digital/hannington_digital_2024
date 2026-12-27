@@ -11,7 +11,6 @@
 
 
   <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-  <script defer src="https://kit.fontawesome.com/eab92a2496.js" crossorigin="anonymous"></script>
 <head>
   <meta charset="<?php bloginfo( 'charset' ); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +52,7 @@
             the_custom_logo();
         }
         ?> 
-        <p style="color:#25343F;margin-bottom:0px;">Hannington</p>
+        <p style="color:#25343F;margin-bottom:0px;" class="fw-semibold">Hannington Digital</p>
         </div>
         <!-- <div class="nav-item menu-number">0161 401 1000</div> -->
         <div class="nav-item close-menu">

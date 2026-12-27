@@ -4,7 +4,7 @@ Theme URI: http://hanningtondigital.com/hannington-digital
 Author: Jack Hannington
 Author URI: hannigtondigital.com
 Description: Customisable light theme for Hannington Digital
-Version: 1.0
+Version: 1.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: hannington_digital
@@ -12,7 +12,7 @@ Text Domain: hannington_digital
 
 :root {
   --bg-color: #ffffff;
-  --body-text-color: #304759;
+  --body-text-color: #131b22;
   --dark-grey: #2C2B39;
   --blue-grey: #7F919E;
   --background-grey: #DFE3EC;
@@ -217,7 +217,7 @@ nav {
 
 .nav-item>button {
   font-size: 14px;
-  border: 1px solid var(--green);
+  border: 1px solid var(--orange);
 }
 
 .nav-item {
@@ -288,7 +288,7 @@ nav {
 }
 
 .menu li a:hover {
-  color:var(--green);
+  color:var(--orange);
 }
 
 
@@ -359,7 +359,7 @@ nav {
 }
 
 .services-menu .current-menu-item a {
-  color: var(--green); 
+  color: var(--orange); 
   font-weight: 500;
 }
 
@@ -790,19 +790,20 @@ h1 {
   font-weight: 700;
   max-width: 750px;
   font-size: calc(2.4rem + 1.5vw);
-  line-height: 2.8rem;
+  line-height: 2.9rem;
 }
 
 @media screen and (max-width:500px){
  h1 {
-  font-size: calc(1.7rem + 1.5vw)
+  font-size: calc(1.7rem + 1.5vw);  
+  line-height: calc(1.8rem + 1.5vw);
  } 
 }
 
 .subheading {
-  font-size:18px;
-  line-height: 28px;
-   margin-top:8px;
+ 
+
+   margin-top:12px;
 }
 
 
@@ -815,6 +816,10 @@ h1 {
   .brow-text {
     font-size: 1.2rem;
   }
+	.subheading {
+	 font-size:18px;
+       line-height: 28px;
+	}
 }
 
 
@@ -853,13 +858,13 @@ strong {
 
 a {
   text-decoration: none;
-  color:inherit;
+  color:var(--orange);
   transition: all 0.3s ease-in;
 }
 
 a:hover {
-  color:var(--green);
-  opacity: 0.7;
+  color:var(--orange);
+  opacity: 0.8;
 }
 
 .wp-block-buttons {
@@ -1000,7 +1005,7 @@ figure {
 
 .card:hover {
   box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
-  border:1px solid var(--green);
+  border:1px solid var(--orange);
   cursor:pointer;
 }
 
@@ -1157,8 +1162,15 @@ input, textarea {
   flex-direction: column;
 }
 
+.article-container p, li {
+	font-size: 17px;
+	line-height: 28px;
+	font-weight:300;
+}
+
 .article-title {
   font-size: 34px;
+  line-height:40px;
 }
 
 @media only screen and (max-width: 1000px) {
@@ -1198,7 +1210,7 @@ input, textarea {
   border: 4px;
 }
 .current {
-  background:var(--green);
+  background:var(--orange);
 }
 
 
@@ -1210,7 +1222,9 @@ input, textarea {
 }
 
 /* Blog - articles */
-
+.blog-page-card a {
+	color: inherit!important;
+}
 @media (min-width:768px){
 .blog-page-card {
     padding-left:6px;
@@ -1220,7 +1234,7 @@ input, textarea {
 
 
 .article-container {
-  max-width:800px;
+  max-width:680px;
 }
 
 .page-title {
@@ -1261,11 +1275,8 @@ input, textarea {
 
 
 ul {
-  list-style:none;
-  padding-inline-start:0;
+
   padding-inline-end: 0;  
-  padding:0;
-  padding-left:0;
   margin:0;
 }
 
@@ -1476,6 +1487,15 @@ details {
 	  left: calc(50% + 160px * sin(4*72deg)); /* 288° */
 	  top: calc(50% - 170px * cos(4*72deg));
 	}
+}
+
+/* Code blocks  */
+.wp-block-code code {
+	color:var(--dark-grey);
+	background-color: var(--light-grey);
+	font-family: 'Inter';
+	padding: 16px;
+	border-radius:6px;
 }
 
 

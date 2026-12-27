@@ -304,5 +304,24 @@ add_action('init', 'create_offers_cpt');
 
 
 
+function add_stack_slider_assets() {
+    
+    // 1. Enqueue the CSS
+    wp_enqueue_style( 
+        'stack-slider-css', // Handle ID
+        get_template_directory_uri() . '/assets/css/stack-slider.css', // Path
+        array(), // Dependencies
+        '1.0' // Version
+    );
 
+    // 2. Enqueue the JS (Load in footer set to true)
+    wp_enqueue_script( 
+        'stack-slider-js', 
+        get_template_directory_uri() . '/assets/js/stack-slider.js', 
+        array(), 
+        '1.0', 
+        true 
+    );
+}
+add_action( 'wp_enqueue_scripts', 'add_stack_slider_assets' );
 
