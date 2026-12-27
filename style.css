@@ -865,102 +865,62 @@ strong {
   margin-block: 16px 0;
 }
 
-/* Group: Logos. One-colour client logos; set each logo's width on the Image block.
-   A still row on wide screens, a moving strip on phones (functions.js adds the tracks). */
+/* Heading: Statement. Muted, with the bold words picked out in dark */
+.is-style-section .is-style-statement {
+  color: #71717F;
+}
+
+.is-style-statement strong {
+  color: var(--dark-grey);
+  font-weight: 400;
+}
+
+/* Group: Logos. One tile per logo; set each logo's width on the Image block.
+   In a Columns block, the text column beside it keeps its button at the bottom. */
 .is-style-logos {
-  max-width: calc(var(--content) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding: clamp(32px, 4vw, 48px) var(--gutter);
-}
-
-/* Inside a Section, under a heading */
-.is-style-section > .is-style-logos {
-  max-width: none;
-  padding: clamp(28px, 3vw, 40px) 0 0;
-}
-
-.is-style-logos,
-.logos-track {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
 .is-style-logos figure {
-  flex: none;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
   margin: 0;
-  zoom: 0.64;
+  border: 1px solid var(--medium-grey);
+  border-radius: var(--default-border-radius);
+  background-color: var(--light-grey);
 }
 
 .is-style-logos img {
   display: block;
+  max-width: 72%;
   height: auto;
-  opacity: 0.55;
-}
-
-@media (min-width:1000px) {
-  .is-style-logos figure {
-    zoom: 0.85;
-  }
 }
 
 @media (min-width:782px) {
-  .logos-track {
-    display: contents;
+  .is-style-logos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 
-  .logos-track[aria-hidden] {
-    display: none;
+  .wp-block-column:has(+ .wp-block-column > .is-style-logos) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width:782px) and (max-width:999px) {
+  .is-style-logos img {
+    zoom: 0.75;
   }
 }
 
 @media (max-width:781px) {
-  .is-style-logos {
-    justify-content: flex-start;
-    gap: 0;
-    padding-inline: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter) calc(100% - var(--gutter)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter) calc(100% - var(--gutter)), transparent);
-  }
-
-  .is-style-section > .is-style-logos {
-    margin-inline: calc(-1 * var(--gutter));
-  }
-
-  .logos-track {
-    flex: none;
-    gap: 36px;
-    padding-right: 36px;
-  }
-}
-
-@media (max-width:781px) and (prefers-reduced-motion:no-preference) {
-  .is-style-logos:has(.logos-track) {
-    overflow: hidden;
-  }
-
-  .logos-track {
-    animation: logos-move 30s linear infinite;
-  }
-}
-
-/* Reduced motion: a still strip you can swipe */
-@media (max-width:781px) and (prefers-reduced-motion:reduce) {
-  .logos-track[aria-hidden] {
-    display: none;
-  }
-
-  .logos-track {
-    padding-inline: var(--gutter);
-  }
-}
-
-@keyframes logos-move {
-  to {
-    transform: translateX(-100%);
+  .wp-block-column > .is-style-logos {
+    margin-top: 24px;
   }
 }
 

@@ -9,6 +9,7 @@ function hannington_block_styles() {
 	$styles = array(
 		'core/cover'     => array( 'hero' => 'Hero' ),
 		'core/button'    => array( 'orange' => 'Orange', 'light' => 'Light' ),
+		'core/heading'   => array( 'statement' => 'Statement' ),
 		'core/paragraph' => array( 'lead' => 'Lead', 'big-number' => 'Big number (counts up)' ),
 		'core/group'     => array( 'section' => 'Section', 'video-frame' => 'Video frame', 'logos' => 'Logos' ),
 		'core/columns'   => array( 'cards' => 'Cards' ),
