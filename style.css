@@ -516,7 +516,6 @@ body {
 .services-summary p {
   margin-bottom:0px;
   font-size: 14px;
-  font-weight: 300;
   line-height: 18px;
 
 }
@@ -817,6 +816,11 @@ strong {
   padding-top: 0;
 }
 
+/* Page intro (the section holding the h1): tighter, so the content starts sooner */
+.is-style-section:has(> h1) {
+  padding-block: clamp(48px, 5vw, 72px);
+}
+
 /* Intro sitting directly above the row of work images */
 .is-style-section:has(+ .scroll-container) {
   padding-bottom: clamp(28px, 4vw, 48px);
@@ -841,6 +845,33 @@ strong {
 
 .is-style-section p {
   margin-block: 16px 0;
+}
+
+/* Group: Logos. One-colour client logos in a row; set each logo's width on the Image block. */
+.is-style-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px 28px;
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(40px, 5vw, 64px) var(--gutter) 0;
+}
+
+.is-style-logos figure {
+  margin: 0;
+}
+
+.is-style-logos img {
+  display: block;
+  height: auto;
+}
+
+@media (min-width:1000px) {
+  .is-style-logos {
+    justify-content: space-between;
+  }
 }
 
 /* Big number: counts up when it comes into view (functions.js) */
@@ -869,8 +900,12 @@ strong {
 /* Columns: Cards (plain white, bordered). Label, heading, video and text line up across a row. */
 .wp-block-columns.is-style-cards {
   display: grid;
-  gap: 16px;
-  margin-top: clamp(28px, 4vw, 48px);
+  gap: 16px !important; /* beats the small-screen columns gap */
+  margin-block: clamp(28px, 4vw, 48px) 0;
+}
+
+.wp-block-columns.is-style-cards:first-child {
+  margin-top: 0;
 }
 
 .wp-block-columns.is-style-cards + .is-style-cards {
@@ -897,7 +932,7 @@ strong {
 @media (min-width:782px) {
   .wp-block-columns.is-style-cards {
     grid-template-columns: repeat(3, 1fr);
-    row-gap: 0;
+    row-gap: 0 !important;
   }
 
   .is-style-cards > .wp-block-column {
@@ -1280,7 +1315,6 @@ input, textarea {
 .article-container p, li {
 	font-size: 17px;
 	line-height: 28px;
-	font-weight:300;
 }
 
 .article-title {
@@ -1638,7 +1672,6 @@ details {
   margin-bottom:1rem;
 }
 .footer-links {
-  font-weight:300;
   font-size: 13px;
   display: flex;
   justify-content: center;

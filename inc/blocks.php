@@ -10,7 +10,7 @@ function hannington_block_styles() {
 		'core/cover'     => array( 'hero' => 'Hero' ),
 		'core/button'    => array( 'orange' => 'Orange', 'light' => 'Light' ),
 		'core/paragraph' => array( 'lead' => 'Lead', 'big-number' => 'Big number (counts up)' ),
-		'core/group'     => array( 'section' => 'Section', 'video-frame' => 'Video frame' ),
+		'core/group'     => array( 'section' => 'Section', 'video-frame' => 'Video frame', 'logos' => 'Logos' ),
 		'core/columns'   => array( 'cards' => 'Cards' ),
 		'core/list'      => array( 'rows' => 'Rows' ),
 	);
