@@ -223,3 +223,14 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+// Logos strip: two identical tracks so it can loop without a gap on small screens (see .is-style-logos)
+document.querySelectorAll('.is-style-logos').forEach((strip) => {
+  const track = document.createElement('div');
+  track.className = 'logos-track';
+  track.append(...strip.children);
+  track.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+
+  const copy = track.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  strip.append(track, copy);
+});
