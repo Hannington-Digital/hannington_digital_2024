@@ -25,6 +25,43 @@ document.querySelector("#closeMenu").addEventListener("click", () => {
   }, 500);
 });
 
+// Sticky header: glass once scrolled, light glass once past the hero
+const siteHeader = document.querySelector('.site-header');
+const hero = document.querySelector('.has-hero .is-style-hero');
+const updateHeader = () => {
+  siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+  if (hero) {
+    siteHeader.classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom < siteHeader.offsetHeight / 2);
+  }
+};
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+
+// Big number: counts up to the number in the block when it comes into view.
+// Starts at 0, or add the class "count-from-30" to the block to start at 30.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.is-style-big-number').forEach((el) => {
+    const match = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);
+    if (!match) return;
+    const [, before, end, after] = match;
+    const from = Number((el.className.match(/count-from-(\d+)/) || [0, 0])[1]);
+    const show = (n) => { el.textContent = before + Math.round(n) + after; };
+    show(from);
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(Math.max((now - start) / 1400, 0), 1);
+        show(from + (end - from) * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 }).observe(el);
+  });
+}
+
 const mediaQueryList = window.matchMedia('(min-width: 1000px)');
 const checkViewportWidth = () => {
     if (mediaQueryList.matches) {

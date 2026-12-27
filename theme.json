@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "var(--content)",
+			"wideSize": "var(--content)"
+		},
+		"color": {
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"defaultPalette": false,
+			"custom": false,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "orange",     "name": "Orange",     "color": "#D14315" },
+				{ "slug": "ink",        "name": "Ink",        "color": "#131B22" },
+				{ "slug": "charcoal",   "name": "Charcoal",   "color": "#2C2B39" },
+				{ "slug": "slate",      "name": "Slate",      "color": "#56626D" },
+				{ "slug": "mist",       "name": "Mist",       "color": "#DFE3EC" },
+				{ "slug": "light-grey", "name": "Light grey", "color": "#EDEDED" },
+				{ "slug": "white",      "name": "White",      "color": "#FFFFFF" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"customFontSize": false,
+			"dropCap": false,
+			"fluid": false,
+			"fontFamilies": [
+				{
+					"slug": "inter",
+					"name": "Inter",
+					"fontFamily": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter/InterVariable.woff2" ]
+						},
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter/InterVariable-Italic.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small",    "name": "Small (14)",     "size": "14px" },
+				{ "slug": "medium",   "name": "Body (16)",      "size": "16px" },
+				{ "slug": "large",    "name": "Lead (22)",      "size": "clamp(18px, 1.6vw, 22px)" },
+				{ "slug": "x-large",  "name": "Heading 3 (24)", "size": "clamp(20px, 1.8vw, 24px)" },
+				{ "slug": "xx-large", "name": "Heading 2 (40)", "size": "clamp(28px, 2.8vw, 40px)" },
+				{ "slug": "display",  "name": "Display (64)",   "size": "clamp(38px, 4.4vw, 64px)" }
+			]
+		},
+		"spacing": {
+			"blockGap": null,
+			"defaultSpacingSizes": false,
+			"spacingScale": { "steps": 0 },
+			"customSpacingSize": false,
+			"units": [ "px", "rem", "%" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "8",  "size": "8px" },
+				{ "slug": "20", "name": "12", "size": "12px" },
+				{ "slug": "30", "name": "16", "size": "16px" },
+				{ "slug": "40", "name": "24", "size": "24px" },
+				{ "slug": "50", "name": "32", "size": "32px" },
+				{ "slug": "60", "name": "40", "size": "40px" },
+				{ "slug": "70", "name": "56", "size": "56px" },
+				{ "slug": "80", "name": "80", "size": "80px" },
+				{ "slug": "90", "name": "96", "size": "96px" }
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--inter)"
+		}
+	}
+}

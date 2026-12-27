@@ -1,4 +1,6 @@
 <?php
+require_once get_template_directory() . '/inc/blocks.php';
+
 function hannington__enqueue_styles()
 {
     // Add Bootstrap CSS
@@ -100,6 +102,12 @@ function hannington__setup()
         "flex-width" => true,
         "header-text" => ["site-title", "site-description"],
     ]);
+
+    // Block editor
+    add_theme_support( 'align-wide' );
+    add_theme_support( 'responsive-embeds' );
+    add_theme_support( 'editor-styles' );
+    add_editor_style( 'style.css' );
 }
 add_action("after_setup_theme", "hannington__setup");
 
@@ -110,7 +118,7 @@ function hannington__scripts()
         "hannington-",
         get_template_directory_uri() . "/assets/js/functions.js",
         ["jquery"],
-        "1.0.0",
+        filemtime( get_template_directory() . "/assets/js/functions.js" ),
         true
     );
 }

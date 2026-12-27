@@ -13,7 +13,7 @@
     overflow: hidden;
     perspective: 1000px;
     margin: 40px 0;
-    font-family: Inter, Arial
+    font-family: var(--font)
 }
 
 @media (min-width: 768px) {
